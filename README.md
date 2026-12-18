@@ -68,7 +68,7 @@ gcp-cloud-foundation/
 ├── .github/
 │   └── workflows/
 └── README.md
-
+```
 
 ## Technology Stack
 
