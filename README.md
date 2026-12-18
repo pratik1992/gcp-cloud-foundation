@@ -237,11 +237,11 @@ The platform will document:
 
 | Phase | Milestone | Status |
 |---|---|---|
-| 1 | GCP project and Terraform configuration | In progress |
-| 2 | Network foundation | Planned |
-| 3 | Compute and storage provisioning | Planned |
+| 1 | GCP project and Terraform configuration | Complete |
+| 2 | Network foundation | Complete |
+| 3 | Compute and storage provisioning | Complete |
 | 4 | IAM and security controls | Planned |
-| 5 | Terraform module architecture | Planned |
+| 5 | Terraform module architecture | In Progress |
 | 6 | Remote state and environment separation | Planned |
 | 7 | CI/CD automation | Planned |
 | 8 | Operational readiness and documentation | Planned |
