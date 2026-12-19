@@ -14,33 +14,25 @@ resource "google_compute_subnetwork" "this" {
 }
 
 
-resource "google_compute_firewall" "allow_http" {
-  name      = "platform-dev-allow-http"
-  network   = google_compute_network.this.id
+resource "google_compute_firewall" "this" {
+  for_each = var.firewall_rules
+
+  name          = each.value.name
+  network       = google_compute_network.this.id
+  source_ranges = each.value.source_ranges
+  target_tags   = each.value.target_tags
+
   direction = "INGRESS"
   priority  = 1000
 
-  source_ranges = ["0.0.0.0/0"]
-  target_tags   = var.target_tags
+  dynamic "allow" {
+    for_each = each.value.allow
+    iterator = rule
 
-  allow {
-    protocol = "tcp"
-    ports    = ["80"]
-  }
-}
-
-resource "google_compute_firewall" "allow_iap_ssh" {
-  name      = "platform-dev-allow-iap-ssh"
-  network   = google_compute_network.this.id
-  direction = "INGRESS"
-  priority  = 1000
-
-  source_ranges = ["35.235.240.0/20"]
-  target_tags   = var.target_tags
-
-  allow {
-    protocol = "tcp"
-    ports    = ["22"]
+    content {
+      protocol = rule.value.protocol
+      ports    = rule.value.ports
+    }
   }
 }
 

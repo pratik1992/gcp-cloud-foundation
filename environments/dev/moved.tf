@@ -43,3 +43,13 @@ moved {
   from = google_storage_bucket.platform_storage
   to   = module.storage.google_storage_bucket.this
 }
+
+moved {
+  from = module.network.google_compute_firewall.allow_http
+  to   = module.network.google_compute_firewall.this["http"]
+}
+
+moved {
+  from = module.network.google_compute_firewall.allow_iap_ssh
+  to   = module.network.google_compute_firewall.this["iap_ssh"]
+}

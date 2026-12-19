@@ -1,3 +1,46 @@
+locals {
+  name_prefix = "platform-dev"
+
+  common_labels = {
+    environment = "dev"
+    managed_by  = "terraform"
+    project     = "cloud-foundation"
+  }
+
+  common_target_tags = ["web-server"]
+
+  firewall_rule_definitions = {
+    http = {
+      name_suffix   = "allow-http"
+      source_ranges = ["0.0.0.0/0"]
+      ports         = ["80"]
+    }
+
+    iap_ssh = {
+      name_suffix   = "allow-iap-ssh"
+      source_ranges = ["35.235.240.0/20"]
+      ports         = ["22"]
+    }
+  }
+
+
+  firewall_rules = {
+    for key, rule in local.firewall_rule_definitions : key => {
+      name          = "${local.name_prefix}-${rule.name_suffix}"
+      source_ranges = rule.source_ranges
+      target_tags   = local.common_target_tags
+
+      allow = [
+        {
+          protocol = "tcp"
+          ports    = rule.ports
+        }
+      ]
+    }
+  }
+}
+
+
 module "network" {
 
   source = "../../modules/network"
@@ -6,7 +49,9 @@ module "network" {
   vpc_name    = "platform-dev-vpc"
   subnet_name = "platform-dev-subnet"
   subnet_cidr = "10.10.0.0/24"
-  target_tags = ["web-server"]
+
+  firewall_rules = local.firewall_rules
+
 }
 
 
@@ -44,4 +89,10 @@ module "storage" {
 
   bucket_name     = var.bucket_name
   bucket_location = var.bucket_location
+
+  environment = "dev"
+
+  labels = {
+    project = "cloud-foundation"
+  }
 }

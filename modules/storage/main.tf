@@ -1,3 +1,18 @@
+locals {
+  common_labels = {
+    environment = var.environment
+    managed_by  = "terraform"
+    purpose     = "platform-storage"
+  }
+
+  bucket_labels = merge(
+    local.common_labels,
+    var.labels
+  )
+}
+
+
+
 resource "google_storage_bucket" "this" {
   name          = var.bucket_name
   location      = var.bucket_location
@@ -10,9 +25,5 @@ resource "google_storage_bucket" "this" {
     enabled = true
   }
 
-  labels = {
-    environment = "dev"
-    managed_by  = "terraform"
-    purpose     = "platform-storage"
-  }
+  labels = local.bucket_labels
 }
